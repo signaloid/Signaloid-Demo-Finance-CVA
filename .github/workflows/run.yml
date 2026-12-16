@@ -14,17 +14,11 @@ jobs:
         rm -rf ./.??* || true
         ls -la ./
 
-    # The repository itself is checked out with the default GITHUB_TOKEN.
-    # Its credentials are not persisted, so they are not sent to the
-    # submodule repositories, which the next step reaches with the PAT.
     - name: Checkout repository
       uses: actions/checkout@v6
       with:
         persist-credentials: false
 
-    # GIT_CONFIG_* rewrites signaloid URLs to carry CI_HELPER_PAT for this
-    # step only. Nothing is written to git config, so the token does not
-    # outlive the job on the self-hosted runner.
     - name: Check common and compat submodules up to date
       run: |
         git submodule update --init --recursive
@@ -54,8 +48,6 @@ jobs:
         volatility: [0.005, 0.0075, 0.01]
 
     steps:
-    # See check-submodules for why the checkout and the submodules are
-    # fetched with different credentials.
     - name: Checkout code
       uses: actions/checkout@v6
       with:
