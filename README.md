@@ -98,6 +98,11 @@ From the repository root, build the native Monte Carlo binary with the provided 
 make local-build            # produces ./demo-native-mc
 ```
 
+The native build uses gcc by default. Clang is also supported. To build with clang, run
+```bash
+make local-build CC=clang
+```
+
 ### Execution
 
 Run with Monte Carlo mode (required for local execution):
